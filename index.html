@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grid-страница</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f4f8;
+      color: #333;
+    }
+
+    /* Главное ядро страницы — Grid */
+    .page {
+      display: grid;
+      grid-template-areas:
+        "header header"
+        "hero   hero"
+        "main   aside"
+        "footer footer";
+      grid-template-columns: 2fr 1fr;
+      grid-template-rows: auto auto 1fr auto;
+      gap: 16px;
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 16px;
+      min-height: 100vh;
+    }
+
+    .page > * {
+      background: #fff;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Шапка */
+    header {
+      grid-area: header;
+      background: #2c3e70;
+      color: #fff;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      align-items: center;
+      gap: 24px;
+    }
+    header .logo { font-size: 22px; font-weight: bold; }
+    header nav {
+      display: grid;
+      grid-auto-flow: column;
+      justify-content: end;
+      gap: 20px;
+    }
+    header nav a { color: #fff; text-decoration: none; }
+    header nav a:hover { color: #ffd166; }
+
+    /* Блок приветствия */
+    .hero {
+      grid-area: hero;
+      background: linear-gradient(120deg, #2c3e70, #4a6fd8);
+      color: #fff;
+      text-align: center;
+      padding: 40px 20px;
+    }
+    .hero h1 { margin-bottom: 10px; }
+
+    /* Основная часть */
+    main { grid-area: main; }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .card {
+      background: #eef2ff;
+      border-radius: 8px;
+      padding: 16px;
+    }
+
+    /* Сайдбар */
+    aside { grid-area: aside; }
+    aside ul { list-style: none; }
+    aside li { padding: 8px 0; border-bottom: 1px solid #e0e0e0; }
+
+    /* Подвал */
+    footer {
+      grid-area: footer;
+      text-align: center;
+      color: #777;
+      font-size: 14px;
+    }
+
+    /* Адаптив: на узких экранах всё в один столбец */
+    @media (max-width: 700px) {
+      .page {
+        grid-template-areas:
+          "header"
+          "hero"
+          "main"
+          "aside"
+          "footer";
+        grid-template-columns: 1fr;
+      }
+      .cards { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="logo">MySite</div>
+      <nav>
+        <a href="#">Главная</a>
+        <a href="#">О нас</a>
+        <a href="#">Услуги</a>
+        <a href="#">Контакты</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <h1>Добро пожаловать!</h1>
+      <p>Пример страницы, собранной на системе сеток CSS Grid</p>
+    </section>
+
+    <main>
+      <h2>Наши предложения</h2>
+      <div class="cards">
+        <div class="card"><h3>Дизайн</h3><p>Создаём красивые и удобные интерфейсы.</p></div>
+        <div class="card"><h3>Разработка</h3><p>Пишем чистый код на современных технологиях.</p></div>
+        <div class="card"><h3>Поддержка</h3><p>Помогаем сайту работать без сбоев.</p></div>
+        <div class="card"><h3>Аналитика</h3><p>Смотрим цифры и улучшаем результаты.</p></div>
+      </div>
+    </main>
+
+    <aside>
+      <h2>Меню</h2>
+      <ul>
+        <li>Новости</li>
+        <li>Статьи</li>
+        <li>Галерея</li>
+        <li>Отзывы</li>
+      </ul>
+    </aside>
+
+    <footer>© 2026 MySite. Все права защищены.</footer>
+  </div>
+</body>
+</html>
